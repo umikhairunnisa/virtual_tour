@@ -24,6 +24,7 @@ navLinks.forEach(function (link) {
 });
 
 // TAHUN OTOMATIS PADA FOOTER
+<<<<<<< HEAD
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
@@ -44,4 +45,27 @@ const observer = new IntersectionObserver(function (entries) {
 
 sections.forEach(function (section) {
     observer.observe(section);
+=======
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+// ANIMASI SCROLL
+const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(
+    ".about-content, .features-heading, .feature-card, .closing-content"
+).forEach(function (element) {
+    observer.observe(element);
+>>>>>>> d47a43efb53d39a884911c0e9fb6cdcf5d45b11d
 });
