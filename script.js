@@ -1,5 +1,5 @@
 
-// MENU NAVIGASI MOBILE
+// MENU MOBILE
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
 
@@ -8,31 +8,27 @@ menuToggle.addEventListener("click", function () {
 
     if (navMenu.classList.contains("active")) {
         menuToggle.innerHTML = "✕";
+        menuToggle.setAttribute("aria-label", "Tutup menu");
     } else {
         menuToggle.innerHTML = "☰";
+        menuToggle.setAttribute("aria-label", "Buka menu");
     }
 });
 
-// MENUTUP MENU SETELAH MEMILIH NAVIGASI
+
+// TUTUP MENU SETELAH LINK DIKLIK
 const navLinks = document.querySelectorAll(".nav-menu a");
 
 navLinks.forEach(function (link) {
     link.addEventListener("click", function () {
         navMenu.classList.remove("active");
         menuToggle.innerHTML = "☰";
+        menuToggle.setAttribute("aria-label", "Buka menu");
     });
 });
 
-// TAHUN OTOMATIS PADA FOOTER
-<<<<<<< HEAD
-document.getElementById("year").textContent =
-    new Date().getFullYear();
 
-// ANIMASI SAAT SECTION MUNCUL
-const sections = document.querySelectorAll(
-    ".section, .tour-section"
-);
-
+// ANIMASI SAAT SCROLL
 const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -40,32 +36,21 @@ const observer = new IntersectionObserver(function (entries) {
         }
     });
 }, {
-    threshold: 0.12
-});
-
-sections.forEach(function (section) {
-    observer.observe(section);
-=======
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-}
-
-// ANIMASI SCROLL
-const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-        }
-    });
-}, {
     threshold: 0.15
 });
 
 document.querySelectorAll(
-    ".about-content, .features-heading, .feature-card, .closing-content"
+    ".about-content, .about-image, .facility-card, .tour-box"
 ).forEach(function (element) {
+    element.classList.add("reveal");
     observer.observe(element);
->>>>>>> d47a43efb53d39a884911c0e9fb6cdcf5d45b11d
 });
+
+
+// TAHUN OTOMATIS
+const footerText = document.querySelector(".footer-content > p");
+
+if (footerText) {
+    footerText.textContent =
+        `© ${new Date().getFullYear()} Laboratorium Teknik Sipil. All Rights Reserved.`;
+}
